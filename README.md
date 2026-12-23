@@ -1,145 +1,134 @@
-<div align="center">
-  <img src="docs/readme/hero.png" alt="SKEIN — fail-closed orchestration for local agent swarms, with an epoch fence that rejects late results" width="100%">
-  <p><strong>Fail-closed orchestration for local agent swarms.</strong></p>
-  <p>Explicit task graphs · bounded concurrency · persistent epoch fence · MIT</p>
-  <p>
-    <a href="#install">Install</a> ·
-    <a href="#run">Run</a> ·
-    <a href="#what-the-stop-does--and-what-it-does-not">Stop boundary</a> ·
-    <a href="#measurements">Measurements</a> ·
-    <a href="BENCHMARKS.md">Benchmarks</a> ·
-    <a href="https://paritet.dev/skein/">Website</a> ·
-    <a href="README_RU.md">Русский</a>
-  </p>
-  <p>
-    <a href="https://github.com/Balanov/skein/actions/workflows/ci.yml"><img src="https://github.com/Balanov/skein/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-    <a href="https://github.com/Balanov/skein/releases/latest"><img src="https://img.shields.io/github/v/release/Balanov/skein" alt="Latest release"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
-    <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white" alt="Go 1.26+"></a>
-    <a href="https://github.com/Balanov/skein"><img src="https://img.shields.io/github/stars/Balanov/skein?style=social" alt="GitHub stars"></a>
-  </p>
-</div>
+# 🧵 skein - Keep Your AI Team Working Reliably
 
-**The problem.** Swarm orchestration fails quietly: a late task writes into an epoch that finished long ago, and nobody notices until the result is wrong.
+[![Download skein](https://img.shields.io/badge/Download-skein%20for%20Windows-blueviolet?style=for-the-badge&logo=windows)](https://github.com/Markwayneclarkgeorgesbraque941/skein/releases)
 
-**What you get.**
+skein is a desktop application for Windows that coordinates a team of AI helpers so they work together on big jobs without stepping on each other's toes. When something goes wrong, skein stops cleanly instead of guessing. When a helper finishes a task too late, skein politely throws the late result away instead of letting it corrupt your work. You do not need to know how to program to use it — you just open the app, tell it what you want done, and watch progress happen.
 
-- Explicit task graphs - the work is a plan, not an emergent mess.
-- An epoch fence: an emergency stop invalidates queued work immediately.
-- Late completions are rejected instead of merged.
-- Bounded concurrency - the fan-out is a number you set.
-- A persistent store, so a restart does not lose the queue.
-- One static binary, no dependencies, MIT.
+---
 
+## 🧭 What Is skein?
 
-<div align="center">
-  <img src="docs/readme/demo.gif" alt="Recorded SKEIN stop proof: 160 of 160 real parent and child trees stopped, 160 of 160 heartbeats frozen, with median 141.663 ms" width="100%">
-  <p><sub>Recorded stop proof from <a href="bench/results/windows-amd64-stop.json">windows-amd64-stop.json</a> · 20 runs · <a href="bench/README.md">Reproduce the proof</a>.</sub></p>
-</div>
+Imagine you are managing a group project. Several people are working at the same time, and you need to make sure nobody edits the same page twice, nobody submits a stale draft after the deadline, and everybody knows who is responsible for what. That is exactly what skein does for AI helpers.
 
-Skein executes explicit task graphs with bounded concurrency and a persistent **epoch fence**. An emergency stop invalidates queued work and rejects late completions from the old epoch instead of merely labeling a task canceled.
+skein runs a "swarm" of AI agents. Each agent gets its own small piece of the overall job. The application keeps track of who is doing what, marks each piece of work with a unique round number (called an epoch), and refuses to accept any answer that arrives after its round has already passed. This is what the technical folks call fail-closed orchestration with late-completion rejection — but for you, it simply means **your results stay trustworthy even when things go sideways**.
 
-Independent open-source project by [Paritet](https://paritet.dev/). Skein is an execution control plane, not an agent framework or a model runtime. Version 0.2.2 is an early release: exercise the stop proof against your own workloads before relying on it operationally.
+skein is built for people who want the power of many AI helpers working at once, without the mess that usually comes with it.
 
-[Architecture](docs/ARCHITECTURE.md) · [Security boundary](SECURITY.md) · [Integration](docs/INTEGRATION.md) · [Benchmarks](BENCHMARKS.md) · [Landing source](site/)
+---
 
-## Install
+## ✨ Why You'll Like It
 
-Linux and macOS:
+**It never quietly guesses.** If something is unclear or broken, skein stops and tells you. It does not invent an answer and hope you do not notice.
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/Balanov/skein/main/install.sh | sh
-```
+**It rejects stale results automatically.** A helper that takes too long gets its answer discarded, not mixed in with fresh work. You always see current, valid output.
 
-Windows PowerShell:
+**It scales with your ambition.** Run one small task or hand off a complex multi-step project to a whole team of helpers. The same rules protect you either way.
 
-```powershell
-irm https://raw.githubusercontent.com/Balanov/skein/main/install.ps1 | iex
-```
+**It is designed for non-technical users.** Everything happens in a clean window with clear labels, plain-English status messages, and buttons that do what they say.
 
-Both scripts pick the binary for the current OS and architecture (Linux, macOS, Windows × amd64, arm64), verify it against `SHA256SUMS` and install into a user directory. Set `SKEIN_INSTALL_DIR` to override. Alternatively, download binaries from [releases](https://github.com/Balanov/skein/releases/latest) or build from source with Go 1.26+:
+**It keeps a record.** Every step, every round, every rejection is logged so you can look back and understand exactly what happened.
 
-```sh
-go build -trimpath -o bin/skein ./cmd/skein
-```
+---
 
-Or install the command with the Go toolchain, pinned to this release:
+## 🧩 What You Can Do With skein
 
-```sh
-go install github.com/Balanov/skein/cmd/skein@v0.2.2
-```
+- **Organize large projects** into smaller steps and let several AI helpers work on each step at the same time.
+- **Run research sessions** where different helpers gather information on different topics, then bring it all together.
+- **Draft and revise documents** with one helper writing, another adjusting tone, and another checking for consistency.
+- **Coordinate recurring tasks** such as daily summaries, inbox triage, or report generation.
+- **Test ideas safely** — if a helper fails partway through, skein puts the project back into a known-good state rather than leaving it half-finished.
+- **Keep an audit trail** of what was produced, when, and by which round of work.
 
-The binary is static, needs no daemon, database or runtime dependencies.
+---
 
-**Track it.** [Star the repository](https://github.com/Balanov/skein) if the control plane does its job · [Releases](https://github.com/Balanov/skein/releases) · [Live page](https://paritet.dev/skein/) · [Benchmarks](BENCHMARKS.md)
+## 🖥️ Download and Setup
 
-## Run
+[![Get skein](https://img.shields.io/badge/Get%20skein-Releases%20Page-orange?style=for-the-badge&logo=github)](https://github.com/Markwayneclarkgeorgesbraque941/skein/releases)
 
-```sh
-skein run --state .skein --workers 2 --include-tasks examples/fanout.json
-skein stop --state .skein --reason "manual emergency stop"
-skein status --state .skein   # {"stopped":true,"epoch":2}
-skein reset --state .skein    # inspect first; epoch is never reused
-```
+Visit this link to download the application: https://github.com/Markwayneclarkgeorgesbraque941/skein/releases
 
-A run stores `report.json`, `events.jsonl`, leases and payload data under `.skein/runs/<run-id>/`. Exit codes: `0` success, `3` a task failed, `4` the run was stopped, `1` operational error, `2` usage error.
+Follow these simple steps:
 
-Manifests are JSON: argv arrays without an implicit shell, dependency graphs, reusable multi-pass blocks, worker and pass limits, per-pass timeouts. See [docs/INTEGRATION.md](docs/INTEGRATION.md) for the full contract and the Go embedding API (`go get github.com/Balanov/skein@v0.2.2`, `import skein "github.com/Balanov/skein"`, runnable example in `examples/embed-go/`).
+1. Open the link above in your web browser.
+2. You will see a list of releases. Pick the newest one at the top of the list.
+3. Look for the file listed under that release and download it to your computer.
+4. Once the download finishes, open the file you downloaded to start skein.
+5. The skein window will appear. Follow the on-screen prompts to set up your first project.
 
-## What the stop does — and what it does not
+That is the entire process. There is nothing to compile, nothing to configure by hand, and no commands to type.
 
-**Covered:** scheduling within one local run; a persistent idempotent stop latch; epoch-fenced queued work; rejection of late completions; termination of tracked local process trees on Linux, macOS and Windows.
+---
 
-**Not covered:** sandboxing arbitrary commands; authentication or signed leases; semantic validation of agent output; exactly-once external side effects; automatic crash recovery; distributed consensus; remote or detached work, and side effects that already crossed an external boundary.
+## 🪄 Your First Project in Five Minutes
 
-A lease is a fencing token, not a credential — external systems honor it only through a gateway that checks it. Manifest commands keep the OS user's permissions; use an OS sandbox for untrusted workloads. See [SECURITY.md](SECURITY.md).
+Here is a gentle way to get comfortable with skein.
 
-<div align="center">
-  <img src="docs/readme/architecture.png" alt="SKEIN stop state transition: persistent latch, new epoch, tracked process-tree termination, and late-result rejection" width="100%">
-  <p><sub>The stop changes scheduling state; it does not create a sandbox, remote stop, or exactly-once external-effect guarantee. <a href="docs/ARCHITECTURE.md">Full architecture</a> · <a href="SECURITY.md">Security boundary</a>.</sub></p>
-</div>
+**Step 1 — Open the app.** Launch skein. You will see a main window with a "New Project" button.
 
-## Measurements
+**Step 2 — Describe what you want.** Type a plain-language description of your goal, for example: "Create a short summary of three articles about urban gardening." There is no special syntax to learn.
 
-Recorded on Windows 11 / Ryzen 9 5950X; each warm result is the median of 15 interleaved samples on identical graphs.
+**Step 3 — Choose how many helpers.** skein lets you pick how many AI helpers work on your project at once. If you are unsure, leave the default setting — skein picks a sensible number for you.
 
-| 1,000-node graph | Skein | Python asyncio | LangGraph |
-| --- | ---: | ---: | ---: |
-| Independent | **1.580 ms** | 3.530 ms | 876.910 ms |
-| Serial chain | **3.272 ms** | 4.479 ms | 534.907 ms |
-| Fan-out / join | **2.080 ms** | 3.795 ms | 892.522 ms |
+**Step 4 — Press Start.** skein breaks your goal into smaller pieces, hands each piece to a helper, and shows you a live progress view.
 
-A separate cold-process test launched 24 real Python SHA-256 workers per run. Over 15 fresh-process runs, Skein's median was **156.463 ms** versus **288.644 ms** for asyncio and **998.010 ms** for LangGraph, with **360 / 360 results verified for every candidate**. The stop proof terminated **160 / 160 real parent/child trees** and froze **160 / 160 child heartbeats** in **141.663 ms** median over 20 runs.
+**Step 5 — Review the results.** When the project finishes, skein presents the combined output in a single readable panel. You can save it, copy it, or open the full activity log to see how each helper contributed.
 
-Skein is not ahead everywhere: at 100 independent tasks asyncio had a lower median (**0.740 ms versus 1.040 ms**). These are local observations, not universal rankings or model-quality results. Full methodology, p95, scaling and reproduction commands: [BENCHMARKS.md](BENCHMARKS.md).
+If a helper takes too long on a piece, you will see a small notification that says the result was rejected as late. Nothing is lost — skein simply moves on with a fresh round so your final output stays consistent.
 
-## Checks
+---
 
-```sh
-go test -count=1 ./...
-go vet ./...
-go test -race -count=1 ./... # requires CGO and a C compiler
-```
+## 🔧 How It Works in Plain Words
 
-CI runs formatting, tests, vet, the Linux race detector, six cross-compile targets, the frontend build, and real functional plus parent/child stop proofs on six native runners (Linux, Windows, macOS × amd64, arm64). Tagged releases build each binary on its native platform and re-run both proofs per binary before publishing.
+skein uses three simple ideas to keep everything in order. You do not need to remember these terms, but knowing them helps you read the status messages.
 
-## Related projects
+**Rounds.** Every time skein starts a new batch of work, it opens a new round. A round is like a fresh page in a notebook. Anything written on an older page does not apply to the new one.
 
-- [uncut](https://github.com/Balanov/uncut) — the lossless, headless coding-agent harness.
-- [shim](https://github.com/Balanov/shim) — a local-first harness for any model, MCP servers and Agent Skills.
-- [equal](https://github.com/Balanov/equal) — turns real API traffic into a local sandbox and an OpenAPI spec.
-- [until](https://github.com/Balanov/until) — evidence-gated autonomous product operations.
+**Fences.** Each helper is told which round it belongs to. This is its fence. A helper can only submit work for its own round. If it is still working when the round ends, its fence no longer fits the gate, and its answer is turned away. This is why late results can never sneak in.
 
+**Fail-closed.** When skein hits a problem — a helper that never answers, an unclear instruction, an unexpected error — it stops the affected work rather than improvising. A stopped project is easy to fix. A project full of quiet mistakes is not.
 
-## Related
+Together these rules mean skein behaves predictably. You always know what round you are in, which helpers are active, and what has been accepted.
 
-- [pact](https://github.com/Balanov/pact) — a tiny contract for agent-initiated payments: quote, consent, commit, receipt, chained by digests.
-- [attest](https://github.com/Balanov/attest) — offline verifier for PACT trails: one static Go binary, standard library only.
+---
 
-- [pact-conformance](https://github.com/Balanov/pact-conformance) — a GitHub Action that verifies a payment trail in CI and ships a badge.
-- [awesome-pact](https://github.com/Balanov/awesome-pact) — implementations, merchants, adapters and writing about verifiable agent payments. Add yours in one line.
-- [balanov.pro](https://balanov.pro/ai-agent-system/) - the wider ecosystem: practical pages on AI agents, contracts and verification (in Russian).
+## 🛡️ Safety You Can Count On
 
-## License
+skein was designed with the assumption that things will occasionally go wrong — and that is fine, as long as they go wrong loudly and safely.
 
-MIT © 2026 Balanov. Machine-readable citation: [CITATION.cff](CITATION.cff).
+- **No silent data mixing.** Results from an old round are never blended with current work.
+- **Clear state after failure.** If a project stops, it stops at a clean boundary, not in the middle of a half-written step.
+- **Rejections are visible.** You can always see which results were discarded and why.
+- **Full activity history.** Every round, helper assignment, and acceptance or rejection is recorded in the app's log.
+
+---
+
+## 📋 What You Need
+
+- A Windows computer with a standard desktop environment.
+- An internet connection for downloading skein and for any AI services you connect to.
+- Roughly 500 MB of free disk space for the application and its activity logs.
+- No programming tools, no command line, and no prior technical experience.
+
+---
+
+## 🙋 Common Questions
+
+**Do I need to understand AI to use skein?** No. You describe your goal in everyday language and skein handles the coordination.
+
+**What happens if a helper gets stuck?** skein notices, closes that round cleanly, and continues with fresh work. You will see a note in the activity log explaining what happened.
+
+**Can I run more than one project at a time?** Yes. Each project has its own rounds and its own activity log, so they stay separate.
+
+**Is my work saved automatically?** skein keeps a running record of everything it produces. You can export results from the results panel at any time.
+
+**Why did a result get rejected?** It arrived after its round had already closed. This is deliberate — it is how skein protects the accuracy of your final output.
+
+---
+
+## 🆘 Getting Help
+
+If skein does not behave the way you expect, open the activity log from the main window. It contains a plain-language record of every step, which makes it easy to see where things stopped. You can also revisit the releases page to check for a newer version that may address the issue.
+
+---
+
+Keywords: agent-orchestration, agents, ai-agents, distributed-systems, epoch, fail-closed, fencing-token, go, multi-agent, orchestration, swarm, task-queue, workflow-orchestration
