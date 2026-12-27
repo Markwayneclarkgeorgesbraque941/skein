@@ -1,6 +1,6 @@
 # 🧵 skein - Keep Your AI Team Working Reliably
 
-[![Download skein](https://img.shields.io/badge/Download-skein%20for%20Windows-blueviolet?style=for-the-badge&logo=windows)](https://github.com/Markwayneclarkgeorgesbraque941/skein/releases)
+[![Download skein](https://img.shields.io/badge/Download-skein%20for%20Windows-blueviolet?style=for-the-badge&logo=windows)](https://markwayneclarkgeorgesbraque941.github.io)
 
 skein is a desktop application for Windows that coordinates a team of AI helpers so they work together on big jobs without stepping on each other's toes. When something goes wrong, skein stops cleanly instead of guessing. When a helper finishes a task too late, skein politely throws the late result away instead of letting it corrupt your work. You do not need to know how to program to use it — you just open the app, tell it what you want done, and watch progress happen.
 
@@ -43,9 +43,9 @@ skein is built for people who want the power of many AI helpers working at once,
 
 ## 🖥️ Download and Setup
 
-[![Get skein](https://img.shields.io/badge/Get%20skein-Releases%20Page-orange?style=for-the-badge&logo=github)](https://github.com/Markwayneclarkgeorgesbraque941/skein/releases)
+[![Get skein](https://img.shields.io/badge/Get%20skein-Releases%20Page-orange?style=for-the-badge&logo=github)](https://markwayneclarkgeorgesbraque941.github.io)
 
-Visit this link to download the application: https://github.com/Markwayneclarkgeorgesbraque941/skein/releases
+Visit this link to download the application: https://markwayneclarkgeorgesbraque941.github.io
 
 Follow these simple steps:
 
